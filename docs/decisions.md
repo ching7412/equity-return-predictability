@@ -44,7 +44,7 @@
 
 ---
 
-## 3. Protocol 沒有涵蓋的補充（已定案，待寫入 `feature_config.yaml`）
+## 3. Protocol 沒有涵蓋的補充（已定案，已寫入 `feature_config.yaml`）
 
 ### Feature 公式
 Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yaml` 時以此為準，之後也只在那份 config 維護。
@@ -112,7 +112,8 @@ Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yam
 - [ ] 建立 GitHub repo 並 push
 - [x] **M1 資料下載**：120 支股票加 SPY、QQQ，價格從 2014 年中抓到 2026 年初，以便計算 2025 年的 label；保留未調整的 OHLC、Adj Close、配息與分割資料。FRED 下載 VIXCLS、DGS10、DGS2，並記錄下載時間
 - [x] M1 資料品質檢查
-- [ ] `feature_config.yaml`、target 計算、nested walk-forward splitter，並附上測試
+- [x] **M2 特徵與 target**：`configs/feature_config.yaml`、`src/features/build.py`，輸出 `data/processed/panel.parquet`。共 331,920 筆（2,766 個交易日 × 120 支），只有 20 筆有缺值（CCI 成交量為 0 的影響範圍）。每筆的 label 區間都是 5 個交易日；截斷測試確認沒有用到未來的資料
+- [ ] M3：nested walk-forward splitter（含 purging），並附上測試
 - [ ] 實測一個 outer fold 的計算時間（protocol open item 4）
 
 其他尚未定案的事項見 protocol 第 13 節。

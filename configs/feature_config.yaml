@@ -1,0 +1,54 @@
+# Single source of truth for V1 features and target (docs/decisions.md section 3,
+# docs/experimental_protocol.md sections 4-5). src/features/build.py computes exactly this list.
+#
+# Notation: P = Adj Close (split + dividend adjusted), r = daily return of P,
+# C = Close (split-adjusted only), V = Volume, MA_N = trailing N-day mean including day t.
+# All windows count trading days. Every feature at date t uses data up to the close of t only.
+# A window containing any missing value yields a missing feature (no forward fill of prices).
+version: v1
+
+calendar_ticker: SPY            # trading calendar = SPY trading days
+zero_volume_is_missing: true    # e.g. CCI 2020-07-31 (data error)
+
+target:
+  name: excess_return_5d
+  horizon: 5                    # P[t+5] / P[t] - 1, minus the same for SPY
+  benchmark: SPY
+
+features:
+  # --- Baseline ---
+  ret_1d:             {family: baseline, kind: return, window: 1, formula: "P_t / P_{t-1} - 1"}
+  ret_5d:             {family: baseline, kind: return, window: 5, formula: "P_t / P_{t-5} - 1"}
+
+  # --- Momentum & volatility ---
+  ret_10d:            {family: momentum_volatility, kind: return, window: 10, formula: "P_t / P_{t-10} - 1"}
+  ret_20d:            {family: momentum_volatility, kind: return, window: 20, formula: "P_t / P_{t-20} - 1"}
+  ret_60d:            {family: momentum_volatility, kind: return, window: 60, formula: "P_t / P_{t-60} - 1"}
+  close_ma20_ratio:   {family: momentum_volatility, kind: ma_ratio, window: 20, formula: "P_t / MA_20(P) - 1"}
+  close_ma60_ratio:   {family: momentum_volatility, kind: ma_ratio, window: 60, formula: "P_t / MA_60(P) - 1"}
+  vol_5d:             {family: momentum_volatility, kind: volatility, window: 5, formula: "std(r) over 5 days, ddof=1, not annualized"}
+  vol_20d:            {family: momentum_volatility, kind: volatility, window: 20, formula: "std(r) over 20 days, ddof=1, not annualized"}
+  vol_60d:            {family: momentum_volatility, kind: volatility, window: 60, formula: "std(r) over 60 days, ddof=1, not annualized"}
+  downside_vol_20d:   {family: momentum_volatility, kind: downside_vol, window: 20, formula: "sqrt(mean(min(r, 0)^2)) over 20 days"}
+
+  # --- Volume & liquidity ---
+  volume_ma20_ratio:  {family: volume_liquidity, kind: volume_ratio, window: 20, formula: "V_t / MA_20(V)"}
+  volume_change_1d:   {family: volume_liquidity, kind: volume_change, window: 1, formula: "V_t / V_{t-1} - 1"}
+  dollar_volume_ma20: {family: volume_liquidity, kind: log_dollar_volume, window: 20, formula: "log(MA_20(C * V))"}
+  amihud_20d:         {family: volume_liquidity, kind: log_amihud, window: 20, formula: "log(MA_20(|r| / (C * V)) * 1e6)"}
+
+  # --- Market context (same value for every stock on a date) ---
+  spy_ret_5d:         {family: market_context, kind: market_return, ticker: SPY, window: 5, formula: "SPY P_t / P_{t-5} - 1"}
+  spy_ret_20d:        {family: market_context, kind: market_return, ticker: SPY, window: 20, formula: "SPY P_t / P_{t-20} - 1"}
+  qqq_ret_5d:         {family: market_context, kind: market_return, ticker: QQQ, window: 5, formula: "QQQ P_t / P_{t-5} - 1"}
+  vix_level:          {family: market_context, kind: fred_level, series: VIXCLS, lag: 0, formula: "VIXCLS observed on or before t"}
+  vix_change_5d:      {family: market_context, kind: fred_change, series: VIXCLS, lag: 0, window: 5, formula: "vix_level_t - vix_level_{t-5} (points)"}
+  yield_10y:          {family: market_context, kind: fred_level, series: DGS10, lag: 1, formula: "DGS10 observed strictly before t (published next day)"}
+  yield_spread:       {family: market_context, kind: fred_spread, series: [DGS10, DGS2], lag: 1, formula: "DGS10 - DGS2, both observed strictly before t"}
+
+  # --- Cross-sectional (only stocks on the same date) ---
+  ret_5d_rank:        {family: cross_sectional, kind: cs_rank, source: ret_5d, formula: "percentile rank of ret_5d across stocks on date t, in (0, 1]"}
+  ret_20d_rank:       {family: cross_sectional, kind: cs_rank, source: ret_20d, formula: "percentile rank of ret_20d on date t"}
+  vol_20d_rank:       {family: cross_sectional, kind: cs_rank, source: vol_20d, formula: "percentile rank of vol_20d on date t"}
+  volume_ratio_rank:  {family: cross_sectional, kind: cs_rank, source: volume_ma20_ratio, formula: "percentile rank of volume_ma20_ratio on date t"}
+  relative_sector_ret_20d: {family: cross_sectional, kind: sector_relative, source: ret_20d, formula: "ret_20d - equal-weight mean ret_20d of the OTHER stocks in the same sector on date t"}
