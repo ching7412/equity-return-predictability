@@ -1,0 +1,23 @@
+# M1 raw data download. Outputs go to data/raw/ (not committed).
+universe_file: data/universe/selected_universe_v1.csv
+benchmarks: [SPY, QQQ]
+
+# 2014-06 start: the longest feature lookback is 60 trading days, so 2015-01-02 has full features.
+# 2026-01 end: the last 2025 observations need 5 more trading days to realize their labels
+# (protocol 4.3). 2026 prices must never enter features or model fitting.
+start: "2014-06-01"
+end: "2026-01-31"
+
+prices:
+  source: yfinance
+  auto_adjust: false   # keep Close (split-adjusted only) and Adj Close (split + dividend) separately
+  actions: true        # keep Dividends and Stock Splits for audit
+
+fred:
+  api_url: https://api.stlouisfed.org/fred/series/observations   # used when FRED_API_KEY is set (.env)
+  url: https://fred.stlouisfed.org/graph/fredgraph.csv              # fallback, no key needed but flaky
+  series: [VIXCLS, DGS10, DGS2]
+
+validation:
+  max_abs_daily_return: 0.5      # flag |adj-close return| above this as abnormal
+  min_coverage: 0.98             # fraction of SPY trading days a ticker must have in its listed span

@@ -49,7 +49,7 @@
 ### Feature 公式
 Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yaml` 時以此為準，之後也只在那份 config 維護。
 
-符號：P = 調整後收盤價，r = 日報酬，V = 成交量，C^raw = 未調整收盤價，MA_N = 含當天的過去 N 日平均。
+符號：P = 調整後收盤價（yfinance `Adj Close`），r = 日報酬，V = 成交量，C^raw = 只做分割調整、沒做配息調整的收盤價（yfinance `Close`），MA_N = 含當天的過去 N 日平均。
 
 | Feature | 定義 |
 |---|---|
@@ -69,11 +69,19 @@ Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yam
 | `ret_5d_rank`、`ret_20d_rank`、`vol_20d_rank`、`volume_ratio_rank` | 當日 universe 內的百分位排名（0–1），只用當天的資料；`volume_ratio_rank` 排的是 `volume_ma20_ratio` |
 | `relative_sector_ret_20d` | ret_20d − 當日同產業**其他**股票 ret_20d 的等權平均（排除自己） |
 
-成交金額要用未調整價格計算，因為調整後的價格會隨著之後的配息和分割被回頭修改。
+成交金額用 `Close` × `Volume` 計算，不用 `Adj Close`。`Adj Close` 會隨著之後的配息被回頭修改；`Close` 和 `Volume` 都只做分割調整，兩者相乘剛好等於當天實際的成交金額。
 
 ### 資料可用時間（lag policy，暫定）
 - OHLCV、VIXCLS：t 日收盤後可用
 - DGS10／DGS2：用 t−1 的值。FRED 的 observation date 不等於發布時間，實際採用的規則要記錄在資料處理的 log 裡
+
+### M1 資料檢查結果（2026-12-20 下載）
+- 122 支（120 支股票加 SPY、QQQ）全部下載成功，每支都涵蓋 2014-06-02 到 2026-01-30，共 2,935 個交易日，覆蓋率 100%
+- 超過 ±50% 的日報酬都是真實事件，**保留不處理**：APA 2020-03-09（石油價格戰）、GL 2024-04-11（做空報告）、PCG 2019-01-14 和 01-24（破產與山火調查結果）
+- **CCI 2020-07-31 成交量為 0**，判斷是資料錯誤。計算特徵時把這天的成交量當成缺值
+- 沒有任何股票在 2025 年底前停止交易，這和 survivorship bias 的限制一致
+- FRED（透過官方 API）：VIXCLS 2,963 筆，DGS10、DGS2 各 2,917 筆，都涵蓋 2014-06-02 到 2026-01-30，最長缺口 2 個工作日（假日）
+- 資料品質檢查：0 個 error
 
 ### 資料品質檢查（`src/data/validate.py`）
 缺失值、重複的 ticker-date、≤ 0 的價格、異常報酬、零成交量、split 和 dividend 調整是否正確、交易日曆是否對齊、每支股票的歷史資料是否完整。
@@ -102,8 +110,8 @@ Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yam
 - [ ] 把 V1 universe 的定位和 retrospective sector mapping 寫進 README 和 `universe_config.yaml` 的 limitations
 - [ ] 第一次 git commit
 - [ ] 建立 GitHub repo 並 push
-- [ ] **M1 資料下載**：120 支股票加 SPY、QQQ，價格從 2014 年中抓到 2026 年初，以便計算 2025 年的 label；保留未調整的 OHLC、Adj Close、配息與分割資料。FRED 下載 VIXCLS、DGS10、DGS2，並記錄下載時間
-- [ ] M1 資料品質檢查
+- [x] **M1 資料下載**：120 支股票加 SPY、QQQ，價格從 2014 年中抓到 2026 年初，以便計算 2025 年的 label；保留未調整的 OHLC、Adj Close、配息與分割資料。FRED 下載 VIXCLS、DGS10、DGS2，並記錄下載時間
+- [x] M1 資料品質檢查
 - [ ] `feature_config.yaml`、target 計算、nested walk-forward splitter，並附上測試
 - [ ] 實測一個 outer fold 的計算時間（protocol open item 4）
 
