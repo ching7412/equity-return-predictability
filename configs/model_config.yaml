@@ -1,0 +1,390 @@
+# US Equity Cross-sectional Return Prediction Benchmark
+# Model and hyperparameter configuration for V1.
+# Methodological reference: Gu, Kelly, and Xiu (2020), Empirical Asset Pricing via Machine Learning.
+# This configuration adapts the paper's time-ordered validation and validation-based
+# model selection to our daily, five-trading-day, 120-stock pooled panel.
+
+project:
+  name: us_equity_cross_sectional_return_prediction
+  version: v1
+  task: cross_sectional_excess_return_regression
+  research_period:
+    start: "2015-01-01"
+    end: "2025-12-31"
+  observation_frequency: daily
+  prediction_horizon_trading_days: 5
+  benchmark: SPY
+  universe: US_Equity_120
+  panel_modeling:
+    strategy: pooled_panel
+    description: >-
+      Fit one common prediction function across all eligible stock-date observations.
+      Do not fit a separate machine-learning model for each ticker. The
+      stock-specific historical-mean baseline is the explicit exception because
+      its prediction rule is calculated separately for each ticker.
+
+reproducibility:
+  random_seed: 42
+  deterministic_algorithms_when_available: true
+  record_package_versions: true
+  record_search_trials: true
+  record_fold_metrics: true
+
+# Target is a five-trading-day Close-to-Close market-adjusted excess return.
+# All price inputs must follow a consistent corporate-action adjustment convention.
+target:
+  name: excess_return_5d
+  observation_timing: after_close_t
+  price_convention: adjusted_close_total_return_proxy
+  formula_stock_return: "adj_close[t+5] / adj_close[t] - 1"
+  formula_benchmark_return: "spy_adj_close[t+5] / spy_adj_close[t] - 1"
+  formula_target: "stock_return_5d - spy_return_5d"
+  label_end_date: date_of_t_plus_5_close
+  shift_within_ticker: true
+  align_to_common_trading_dates: true
+  use_future_prices_only_for_label_realization: true
+  notes:
+    - Compute forward shifts separately within each ticker; never allow rows from adjacent tickers to interact.
+    - Use SPY returns aligned to the same start and end trading dates.
+    - Drop observations whose five-trading-day target cannot be fully calculated.
+    - Collect sufficient prices into early 2026 to complete the final 2025 labels.
+    - Verify the selected data vendor's adjusted-close definition before finalizing the data pipeline.
+
+# Baselines are evaluated alongside the seven trainable regression models.
+baselines:
+  zero_predictor:
+    enabled: true
+    prediction: 0.0
+    hyperparameter_tuning: false
+  global_historical_mean:
+    enabled: true
+    prediction: mean_target_over_all_training_stock_date_observations
+    hyperparameter_tuning: false
+    recompute_at_each_inner_fold: true
+    recompute_at_each_outer_fold: true
+    validation_or_test_labels_allowed: false
+  stock_specific_historical_mean:
+    enabled: true
+    prediction: mean_target_within_ticker_in_training_data
+    hyperparameter_tuning: false
+    recompute_at_each_inner_fold: true
+    recompute_at_each_outer_fold: true
+    validation_or_test_labels_allowed: false
+    unseen_ticker_fallback: global_training_mean
+
+models:
+  # Linear models use pooled stock-date rows and a common coefficient vector.
+  ols:
+    enabled: true
+    family: linear
+    estimator: sklearn.linear_model.LinearRegression
+    objective: ordinary_least_squares
+    hyperparameter_tuning: false
+    preprocessing:
+      standardize_features: true
+      scaler: StandardScaler
+      fit_scaler_on_training_only: true
+
+  ridge:
+    enabled: true
+    family: linear_regularized
+    estimator: sklearn.linear_model.Ridge
+    objective: squared_error_plus_l2
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: true
+      scaler: StandardScaler
+      fit_scaler_on_training_only: true
+    search:
+      strategy: randomized_search
+      n_iter: 30
+      parameters:
+        alpha:
+          distribution: loguniform
+          low: 0.0001
+          high: 1000.0
+    notes:
+      - Alpha is sensitive to target scale, feature scaling, and estimator loss normalization.
+      - Confirm this range after fixing the exact target representation and software implementation.
+
+  lasso:
+    enabled: true
+    family: linear_regularized
+    estimator: sklearn.linear_model.Lasso
+    objective: squared_error_plus_l1
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: true
+      scaler: StandardScaler
+      fit_scaler_on_training_only: true
+    search:
+      strategy: randomized_search
+      n_iter: 30
+      parameters:
+        alpha:
+          distribution: loguniform
+          low: 0.00001
+          high: 10.0
+    notes:
+      - Alpha is sensitive to target scale, feature scaling, and estimator loss normalization.
+      - Confirm this range after fixing the exact target representation and software implementation.
+
+  elastic_net:
+    enabled: true
+    family: linear_regularized
+    estimator: sklearn.linear_model.ElasticNet
+    objective: squared_error_plus_l1_l2
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: true
+      scaler: StandardScaler
+      fit_scaler_on_training_only: true
+    search:
+      strategy: randomized_search
+      n_iter: 40
+      parameters:
+        alpha:
+          distribution: loguniform
+          low: 0.00001
+          high: 10.0
+        l1_ratio:
+          distribution: categorical
+          values: [0.1, 0.3, 0.5, 0.7, 0.9, 0.95, 1.0]
+    notes:
+      - l1_ratio near 1 approaches Lasso; values near 0 approach Ridge.
+      - l1_ratio=1.0 is included as a Lasso-like endpoint; pure Ridge remains a separate model.
+
+  random_forest:
+    enabled: true
+    family: bagged_trees
+    estimator: sklearn.ensemble.RandomForestRegressor
+    objective: squared_error
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: false
+      imputation_fit_on_training_only: true
+    fixed_parameters:
+      bootstrap: true
+      n_jobs: -1
+    search:
+      strategy: randomized_search
+      n_iter: 30
+      parameters:
+        n_estimators:
+          distribution: categorical
+          values: [300, 500, 800]
+        max_depth:
+          distribution: categorical
+          values: [3, 5, 8, 12]
+        max_features:
+          distribution: categorical
+          values: [0.5, 0.8, 1.0]
+        min_samples_leaf:
+          distribution: categorical
+          values: [20, 50, 100]
+    notes:
+      - min_samples_leaf counts pooled training rows, not distinct stocks.
+      - Bootstrap sampling is fixed on; it is not an additional search dimension.
+
+  xgboost:
+    enabled: true
+    family: gradient_boosted_trees
+    estimator: xgboost.XGBRegressor
+    objective: reg:squarederror
+    evaluation_metric: rmse
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: false
+      imputation_fit_on_training_only: true
+    fixed_parameters:
+      n_jobs: -1
+      random_state: 42
+    search:
+      strategy: randomized_search
+      n_iter: 40
+      parameters:
+        n_estimators:
+          distribution: categorical
+          values: [300, 600, 1000]
+        max_depth:
+          distribution: categorical
+          values: [2, 3, 5, 7]
+        learning_rate:
+          distribution: categorical
+          values: [0.01, 0.03, 0.05, 0.1]
+        min_child_weight:
+          distribution: categorical
+          values: [5, 10, 20]
+        subsample:
+          distribution: categorical
+          values: [0.7, 0.85, 1.0]
+        colsample_bytree:
+          distribution: categorical
+          values: [0.7, 0.85, 1.0]
+        reg_lambda:
+          distribution: categorical
+          values: [1.0, 5.0, 10.0]
+    early_stopping:
+      enabled: false
+      rationale: >-
+        V1 treats n_estimators as an explicit searched hyperparameter. Do not use
+        the same inner validation observations both for early stopping and for
+        ranking hyperparameter candidates.
+
+  lightgbm:
+    enabled: true
+    family: gradient_boosted_trees
+    estimator: lightgbm.LGBMRegressor
+    objective: regression
+    evaluation_metric: l2
+    hyperparameter_tuning: true
+    preprocessing:
+      standardize_features: false
+      imputation_fit_on_training_only: true
+    fixed_parameters:
+      bagging_freq: 1
+      n_jobs: -1
+      random_state: 42
+      verbosity: -1
+    search:
+      strategy: randomized_search
+      n_iter: 40
+      parameters:
+        n_estimators:
+          distribution: categorical
+          values: [300, 600, 1000]
+        num_leaves:
+          distribution: categorical
+          values: [7, 15, 31, 63]
+        max_depth:
+          distribution: categorical
+          values: [3, 5, 7]
+        learning_rate:
+          distribution: categorical
+          values: [0.01, 0.03, 0.05, 0.1]
+        min_child_samples:
+          distribution: categorical
+          values: [20, 50, 100]
+        feature_fraction:
+          distribution: categorical
+          values: [0.7, 0.85, 1.0]
+        bagging_fraction:
+          distribution: categorical
+          values: [0.7, 0.85, 1.0]
+        reg_lambda:
+          distribution: categorical
+          values: [0.0, 1.0, 5.0]
+    constraints:
+      - >-
+        Reject invalid num_leaves/max_depth combinations. For a depth-limited
+        binary tree, do not allow num_leaves to exceed the maximum feasible
+        number of leaves at that depth.
+    early_stopping:
+      enabled: false
+      rationale: >-
+        V1 treats n_estimators as an explicit searched hyperparameter. Do not use
+        the same inner validation observations both for early stopping and for
+        ranking hyperparameter candidates.
+
+# Search and model-selection protocol shared by all tunable models.
+hyperparameter_tuning:
+  reference_design: GKX_2020_validation_based_time_ordered_selection
+  data_split: nested_expanding_window_walk_forward
+  random_cross_validation: false
+  search_strategy: randomized_search
+  refinement_stage:
+    enabled: false
+    notes: >-
+      A narrower second-stage search may be added only if its budget and ranges
+      are specified before examining outer-test results. The V1 baseline is the
+      randomized search budget listed for each model.
+  selection_metric: mean_inner_validation_mse
+  validation_aggregation:
+    within_fold: mean_daily_cross_sectional_mse
+    across_inner_folds: arithmetic_mean_of_fold_mse
+    stock_weighting: equal_within_each_date
+    date_weighting_within_fold: equal
+    fold_weighting: equal
+  refit_after_selection: true
+  refit_data: full_eligible_outer_training_data
+  outer_test_used_for_tuning: false
+  preprocessing_refit_on_full_outer_training_data: true
+  search_seed: 42
+  record_all_candidate_scores: true
+
+# Nested expanding-window split. The exact date-level boundary logic is described
+# in docs/experimental_protocol.md and must be implemented using label_end_date.
+validation:
+  outer_test_years: [2020, 2021, 2022, 2023, 2024, 2025]
+  outer_training_start_year: 2015
+  inner_validation_start_year: 2018
+  inner_validation_frequency: annual
+  inner_training_window: expanding
+  outer_training_window: expanding
+  split_unit: observation_date
+  keep_all_stocks_on_same_date_in_same_split: true
+  purge:
+    enabled: true
+    rule: "max(train.label_end_date) < min(next_period.observation_date)"
+    apply_between_inner_train_and_validation: true
+    apply_between_outer_train_and_test: true
+    truncate_inner_validation_before_outer_test: true
+  embargo:
+    enabled: false
+    rationale: >-
+      Strict chronological expanding-window splits do not train on observations
+      from after the validation or test period. Purging is still required because
+      the five-trading-day forward labels overlap the next period boundary.
+
+# Main metrics. Portfolio construction and portfolio-performance evaluation are
+# deliberately excluded from V1.
+evaluation:
+  primary_prediction_metrics:
+    - mse
+    - rmse
+    - mae
+    - out_of_sample_r2_vs_zero
+  secondary_cross_sectional_metrics:
+    - daily_spearman_rank_ic
+    - mean_rank_ic
+    - rank_ic_information_ratio
+  statistical_comparison:
+    test: modified_diebold_mariano
+    loss_series: daily_cross_sectional_average_squared_loss_difference
+    standard_error: newey_west_hac
+    minimum_hac_lags_for_five_day_overlapping_target: 4
+  out_of_sample_r2:
+    benchmark: zero_predictor
+    formula: "1 - sum((y - y_hat)^2) / sum(y^2)"
+  rank_ic:
+    calculation: spearman_correlation_across_stocks_within_each_observation_date
+    report_mean: true
+    report_information_ratio: true
+    annualization_convention: to_be_documented_before_reporting
+  report_metrics_by_outer_test_year: true
+  report_pooled_outer_test_metrics: true
+  portfolio_performance: false
+  portfolio_construction: false
+
+# Robust objective-function experiment is separate from the main MSE comparison.
+robustness_experiments:
+  huber_loss:
+    enabled: planned_not_part_of_main_model_search
+    role: robust_objective_function_check
+    compare_against: squared_error_training_objective
+    threshold_parameter: xi
+    select_threshold_using: inner_validation_only
+    models_and_implementations: to_be_finalized
+    notes:
+      - Do not silently replace the main MSE objective with Huber loss.
+      - Confirm estimator support and comparable implementations before selecting models.
+      - Report Huber results separately from the primary model comparison.
+
+# Items intentionally not finalized; resolve and record before production runs.
+open_items:
+  - Confirm data vendor and exact adjusted-close / corporate-action semantics.
+  - Finalize missing-value and feature-imputation policy for each estimator.
+  - Verify regularization alpha ranges after fixing target scale and library versions.
+  - Confirm whether the proposed search budgets are computationally feasible.
+  - Define the annualization convention for Rank IC information ratio.
+  - Finalize Huber-capable model implementations and xi search range.

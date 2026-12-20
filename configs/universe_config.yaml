@@ -1,0 +1,31 @@
+universe_name: US_Equity_120
+version: v1
+market: US
+benchmark: SPY
+
+candidate_pool:
+  source: wikipedia_sp500_current   # current constituents -> survivorship bias (documented)
+  url: https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
+
+selection:
+  selection_date: "2014-12-31"      # last day before research period; only data <= this date is used
+  history_start: "2013-06-01"       # download window to check 252-day history requirement
+  n_stocks: 120
+  min_per_sector: 4
+  liquidity_metric: average_dollar_volume   # split-adjusted Close x Volume (not dividend-adjusted)
+  liquidity_window: 60
+  min_dollar_volume: 20000000
+  min_history_days: 252
+  leader_fraction: 0.7             # 70% top-ADV per sector, 30% random from the rest
+  random_seed: 42
+
+research_period:
+  start: "2015-01-01"
+  end: "2025-12-31"
+
+limitations:
+  - Fixed cohort selected from CURRENT S&P 500 constituents (survivorship bias)
+  - Membership look-ahead - companies that joined the index after 2014 can be selected
+  - GICS sector is the current classification, not point-in-time (Communication Services exists only since 2018)
+  - Companies that delisted/merged before today are absent from the candidate pool
+  - ADV threshold is in nominal 2014 dollars

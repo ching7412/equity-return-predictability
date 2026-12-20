@@ -1,0 +1,41 @@
+universe_name: US_Equity_120
+version: v1
+market: US
+benchmark: SPY
+candidate_pool:
+  source: wikipedia_sp500_current
+  url: https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
+  retrieved_at: '2026-12-20'
+  n_candidates: 503
+  n_eligible: 430
+selection_method:
+  selection_date: '2014-12-31'
+  history_start: '2013-06-01'
+  n_stocks: 120
+  min_per_sector: 4
+  liquidity_metric: average_dollar_volume
+  liquidity_window: 60
+  min_dollar_volume: 20000000
+  min_history_days: 252
+  leader_fraction: 0.7
+  random_seed: 42
+research_period:
+  start: '2015-01-01'
+  end: '2025-12-31'
+sector_allocation:
+  Financials: 17
+  Industrials: 17
+  Information Technology: 15
+  Health Care: 14
+  Consumer Discretionary: 12
+  Consumer Staples: 9
+  Real Estate: 8
+  Utilities: 8
+  Energy: 7
+  Materials: 7
+  Communication Services: 6
+limitations:
+- Fixed cohort selected from CURRENT S&P 500 constituents (survivorship bias)
+- GICS sector is the current classification, not point-in-time
+- Companies that delisted/merged before today are absent from the candidate pool
+- ADV threshold is in nominal 2014 dollars

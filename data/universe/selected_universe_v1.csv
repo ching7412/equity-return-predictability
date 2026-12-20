@@ -1,0 +1,121 @@
+ticker,name,sector,selection_date,avg_dollar_volume,history_days,first_date,selection_reason,included
+META,Meta Platforms,Communication Services,2014-12-31,2499239018.9372635,400.0,2013-06-03,liquidity_leader,True
+GOOGL,Alphabet Inc. (Class A),Communication Services,2014-12-31,1207467269.00177,400.0,2013-06-03,liquidity_leader,True
+CMCSA,Comcast,Communication Services,2014-12-31,929829678.8087218,400.0,2013-06-03,liquidity_leader,True
+NFLX,Netflix,Communication Services,2014-12-31,929205010.4566654,400.0,2013-06-03,liquidity_leader,True
+T,AT&T,Communication Services,2014-12-31,824502186.1816497,400.0,2013-06-03,liquidity_leader,True
+VZ,Verizon,Communication Services,2014-12-31,787788502.32083,400.0,2013-06-03,random_sample,True
+TSLA,"Tesla, Inc.",Consumer Discretionary,2014-12-31,1386895118.4573648,400.0,2013-06-03,liquidity_leader,True
+AMZN,Amazon,Consumer Discretionary,2014-12-31,1310714478.3965747,400.0,2013-06-03,liquidity_leader,True
+BKNG,Booking Holdings,Consumer Discretionary,2014-12-31,925776698.8592148,400.0,2013-06-03,liquidity_leader,True
+MCD,McDonald's,Consumer Discretionary,2014-12-31,589040792.4411011,400.0,2013-06-03,liquidity_leader,True
+HD,Home Depot (The),Consumer Discretionary,2014-12-31,553942812.1768698,400.0,2013-06-03,liquidity_leader,True
+EBAY,eBay Inc.,Consumer Discretionary,2014-12-31,490098490.1250476,400.0,2013-06-03,liquidity_leader,True
+F,Ford Motor Company,Consumer Discretionary,2014-12-31,475243680.90720814,400.0,2013-06-03,liquidity_leader,True
+GM,General Motors,Consumer Discretionary,2014-12-31,451687868.7978077,400.0,2013-06-03,liquidity_leader,True
+LVS,Las Vegas Sands,Consumer Discretionary,2014-12-31,373293134.13216275,400.0,2013-06-03,liquidity_leader,True
+LEN,Lennar,Consumer Discretionary,2014-12-31,145142927.26482785,400.0,2013-06-03,random_sample,True
+LULU,Lululemon Athletica,Consumer Discretionary,2014-12-31,123981489.64582443,400.0,2013-06-03,random_sample,True
+DRI,Darden Restaurants,Consumer Discretionary,2014-12-31,93025532.1083285,400.0,2013-06-03,random_sample,True
+KO,Coca-Cola Company (The),Consumer Staples,2014-12-31,729545636.4654478,400.0,2013-06-03,liquidity_leader,True
+PG,Procter & Gamble,Consumer Staples,2014-12-31,687438563.9482244,400.0,2013-06-03,liquidity_leader,True
+WMT,Walmart,Consumer Staples,2014-12-31,611044051.1659622,400.0,2013-06-03,liquidity_leader,True
+PEP,PepsiCo,Consumer Staples,2014-12-31,446622303.3107376,400.0,2013-06-03,liquidity_leader,True
+PM,Philip Morris International,Consumer Staples,2014-12-31,390257617.3002116,400.0,2013-06-03,liquidity_leader,True
+TGT,Target Corporation,Consumer Staples,2014-12-31,350116979.60393906,400.0,2013-06-03,liquidity_leader,True
+MO,Altria,Consumer Staples,2014-12-31,328391991.83627445,400.0,2013-06-03,liquidity_leader,True
+COST,Costco,Consumer Staples,2014-12-31,293494218.7722524,400.0,2013-06-03,random_sample,True
+HSY,Hershey Company (The),Consumer Staples,2014-12-31,99396035.03765106,400.0,2013-06-03,random_sample,True
+XOM,ExxonMobil,Energy,2014-12-31,1406113776.1043422,400.0,2013-06-03,liquidity_leader,True
+HAL,Halliburton,Energy,2014-12-31,1085876599.7802925,400.0,2013-06-03,liquidity_leader,True
+KMI,Kinder Morgan,Energy,2014-12-31,1049736770.7643318,400.0,2013-06-03,liquidity_leader,True
+CVX,Chevron Corporation,Energy,2014-12-31,975012334.0008417,400.0,2013-06-03,liquidity_leader,True
+SLB,Schlumberger,Energy,2014-12-31,960354870.4187393,400.0,2013-06-03,liquidity_leader,True
+COP,ConocoPhillips,Energy,2014-12-31,619783777.2133636,400.0,2013-06-03,random_sample,True
+APA,APA Corporation,Energy,2014-12-31,342594123.02628833,400.0,2013-06-03,random_sample,True
+BAC,Bank of America,Financials,2014-12-31,1269588842.5886216,400.0,2013-06-03,liquidity_leader,True
+C,Citigroup,Financials,2014-12-31,927190057.3945173,400.0,2013-06-03,liquidity_leader,True
+JPM,JPMorgan Chase,Financials,2014-12-31,899291832.2314835,400.0,2013-06-03,liquidity_leader,True
+WFC,Wells Fargo,Financials,2014-12-31,855291053.7433306,400.0,2013-06-03,liquidity_leader,True
+V,Visa Inc.,Financials,2014-12-31,689576589.1270447,400.0,2013-06-03,liquidity_leader,True
+BRK-B,Berkshire Hathaway,Financials,2014-12-31,564277433.2476807,400.0,2013-06-03,liquidity_leader,True
+GS,Goldman Sachs,Financials,2014-12-31,563848218.6724854,400.0,2013-06-03,liquidity_leader,True
+AIG,American International Group,Financials,2014-12-31,446357276.4664523,400.0,2013-06-03,liquidity_leader,True
+MA,Mastercard,Financials,2014-12-31,402850692.488416,400.0,2013-06-03,liquidity_leader,True
+AXP,American Express,Financials,2014-12-31,367025404.3373998,400.0,2013-06-03,liquidity_leader,True
+MET,MetLife,Financials,2014-12-31,338947411.0550396,400.0,2013-06-03,liquidity_leader,True
+MS,Morgan Stanley,Financials,2014-12-31,336120610.94841003,400.0,2013-06-03,liquidity_leader,True
+IVZ,Invesco,Financials,2014-12-31,105004161.6352272,400.0,2013-06-03,random_sample,True
+FIS,Fidelity National Information Services,Financials,2014-12-31,65774784.00103251,400.0,2013-06-03,random_sample,True
+L,Loews Corporation,Financials,2014-12-31,54128739.07850901,400.0,2013-06-03,random_sample,True
+GPN,Global Payments,Financials,2014-12-31,46919593.1287384,400.0,2013-06-03,random_sample,True
+GL,Globe Life,Financials,2014-12-31,39882482.67116547,400.0,2013-06-03,random_sample,True
+GILD,Gilead Sciences,Health Care,2014-12-31,1794082146.8541462,400.0,2013-06-03,liquidity_leader,True
+JNJ,Johnson & Johnson,Health Care,2014-12-31,875189218.1336466,400.0,2013-06-03,liquidity_leader,True
+PFE,Pfizer,Health Care,2014-12-31,760203575.8262826,400.0,2013-06-03,liquidity_leader,True
+ABBV,AbbVie,Health Care,2014-12-31,707989832.8778967,400.0,2013-06-03,liquidity_leader,True
+MRK,Merck & Co.,Health Care,2014-12-31,654000417.061084,400.0,2013-06-03,liquidity_leader,True
+AMGN,Amgen,Health Care,2014-12-31,648277831.8472544,400.0,2013-06-03,liquidity_leader,True
+BIIB,Biogen,Health Care,2014-12-31,570322119.615275,400.0,2013-06-03,liquidity_leader,True
+MDT,Medtronic,Health Care,2014-12-31,546789057.4660873,400.0,2013-06-03,liquidity_leader,True
+CVS,CVS Health,Health Care,2014-12-31,405787153.9387512,400.0,2013-06-03,liquidity_leader,True
+UNH,UnitedHealth Group,Health Care,2014-12-31,387277449.8758189,400.0,2013-06-03,liquidity_leader,True
+ILMN,"Illumina, Inc.",Health Care,2014-12-31,212510089.26422298,400.0,2013-06-03,random_sample,True
+HUM,Humana,Health Care,2014-12-31,168084946.37486777,400.0,2013-06-03,random_sample,True
+RMD,ResMed,Health Care,2014-12-31,53059283.09342066,400.0,2013-06-03,random_sample,True
+ALGN,Align Technology,Health Care,2014-12-31,33652375.8690389,400.0,2013-06-03,random_sample,True
+GE,GE Aerospace,Industrials,2014-12-31,882791356.9260832,400.0,2013-06-03,liquidity_leader,True
+DAL,Delta Air Lines,Industrials,2014-12-31,628270173.9337984,400.0,2013-06-03,liquidity_leader,True
+DD,DuPont,Industrials,2014-12-31,577255389.4494796,400.0,2013-06-03,liquidity_leader,True
+BA,Boeing,Industrials,2014-12-31,551653071.0866547,400.0,2013-06-03,liquidity_leader,True
+RTX,RTX Corporation,Industrials,2014-12-31,498060294.23705554,400.0,2013-06-03,liquidity_leader,True
+CAT,Caterpillar Inc.,Industrials,2014-12-31,497644073.8213603,400.0,2013-06-03,liquidity_leader,True
+UNP,Union Pacific Corporation,Industrials,2014-12-31,489613532.07991284,400.0,2013-06-03,liquidity_leader,True
+MMM,3M,Industrials,2014-12-31,422999495.9328317,400.0,2013-06-03,liquidity_leader,True
+UPS,United Parcel Service,Industrials,2014-12-31,374955798.7366867,400.0,2013-06-03,liquidity_leader,True
+UAL,United Airlines Holdings,Industrials,2014-12-31,366373077.52672833,400.0,2013-06-03,liquidity_leader,True
+LUV,Southwest Airlines,Industrials,2014-12-31,360784953.48420143,400.0,2013-06-03,liquidity_leader,True
+FDX,FedEx,Industrials,2014-12-31,320737627.91771036,400.0,2013-06-03,liquidity_leader,True
+GD,General Dynamics,Industrials,2014-12-31,251918308.93501282,400.0,2013-06-03,random_sample,True
+DOV,Dover Corporation,Industrials,2014-12-31,170008300.42134553,400.0,2013-06-03,random_sample,True
+WM,Waste Management,Industrials,2014-12-31,106101141.8053627,400.0,2013-06-03,random_sample,True
+TXT,Textron,Industrials,2014-12-31,84383190.41334152,400.0,2013-06-03,random_sample,True
+AOS,A. O. Smith,Industrials,2014-12-31,24511688.32282384,400.0,2013-06-03,random_sample,True
+AAPL,Apple Inc.,Information Technology,2014-12-31,5560968531.585554,400.0,2013-06-03,liquidity_leader,True
+MSFT,Microsoft,Information Technology,2014-12-31,1468351068.4717114,400.0,2013-06-03,liquidity_leader,True
+INTC,Intel,Information Technology,2014-12-31,1113906014.0433056,400.0,2013-06-03,liquidity_leader,True
+IBM,IBM,Information Technology,2014-12-31,868273094.3341751,400.0,2013-06-03,liquidity_leader,True
+QCOM,Qualcomm,Information Technology,2014-12-31,785301818.1642023,400.0,2013-06-03,liquidity_leader,True
+CSCO,Cisco,Information Technology,2014-12-31,721272962.7016608,400.0,2013-06-03,liquidity_leader,True
+MU,Micron Technology,Information Technology,2014-12-31,711908612.4302864,400.0,2013-06-03,liquidity_leader,True
+ORCL,Oracle Corporation,Information Technology,2014-12-31,586320316.752828,400.0,2013-06-03,liquidity_leader,True
+HPQ,HP Inc.,Information Technology,2014-12-31,434542619.14188373,400.0,2013-06-03,liquidity_leader,True
+TXN,Texas Instruments,Information Technology,2014-12-31,356007942.70585376,400.0,2013-06-03,liquidity_leader,True
+AMAT,Applied Materials,Information Technology,2014-12-31,311170914.1920503,400.0,2013-06-03,liquidity_leader,True
+WDC,Western Digital,Information Technology,2014-12-31,203044835.02415058,400.0,2013-06-03,random_sample,True
+KLAC,KLA Corporation,Information Technology,2014-12-31,144813655.6467215,400.0,2013-06-03,random_sample,True
+JBL,Jabil,Information Technology,2014-12-31,61798794.50690905,400.0,2013-06-03,random_sample,True
+TRMB,Trimble Inc.,Information Technology,2014-12-31,50532066.922286354,400.0,2013-06-03,random_sample,True
+LYB,LyondellBasell,Materials,2014-12-31,544144549.2795054,400.0,2013-06-03,liquidity_leader,True
+FCX,Freeport-McMoRan,Materials,2014-12-31,395478377.71234196,400.0,2013-06-03,liquidity_leader,True
+CF,CF Industries,Materials,2014-12-31,212027089.21105066,400.0,2013-06-03,liquidity_leader,True
+PPG,PPG Industries,Materials,2014-12-31,209193408.64952087,400.0,2013-06-03,liquidity_leader,True
+APD,Air Products,Materials,2014-12-31,207347244.68498257,400.0,2013-06-03,liquidity_leader,True
+NEM,Newmont,Materials,2014-12-31,192065680.78431764,400.0,2013-06-03,random_sample,True
+AVY,Avery Dennison,Materials,2014-12-31,42414765.173975624,400.0,2013-06-03,random_sample,True
+CCI,Crown Castle,Real Estate,2014-12-31,288585519.5296097,400.0,2013-06-03,liquidity_leader,True
+SPG,Simon Property Group,Real Estate,2014-12-31,255272752.70291647,400.0,2013-06-03,liquidity_leader,True
+AMT,American Tower,Real Estate,2014-12-31,199468574.84081268,400.0,2013-06-03,liquidity_leader,True
+VTR,Ventas,Real Estate,2014-12-31,171248697.34022382,400.0,2013-06-03,liquidity_leader,True
+HST,Host Hotels & Resorts,Real Estate,2014-12-31,155801088.67832503,400.0,2013-06-03,liquidity_leader,True
+WELL,Welltower,Real Estate,2014-12-31,154342525.77288947,400.0,2013-06-03,liquidity_leader,True
+CPT,Camden Property Trust,Real Estate,2014-12-31,51967322.23983765,400.0,2013-06-03,random_sample,True
+ARE,Alexandria Real Estate Equities,Real Estate,2014-12-31,37486380.53049723,400.0,2013-06-03,random_sample,True
+DUK,Duke Energy,Utilities,2014-12-31,288958007.1252187,400.0,2013-06-03,liquidity_leader,True
+SO,Southern Company,Utilities,2014-12-31,281121664.60350037,400.0,2013-06-03,liquidity_leader,True
+EXC,Exelon,Utilities,2014-12-31,236967068.05470595,400.0,2013-06-03,liquidity_leader,True
+NEE,NextEra Energy,Utilities,2014-12-31,220162800.26257834,400.0,2013-06-03,liquidity_leader,True
+D,Dominion Energy,Utilities,2014-12-31,207638758.93819174,400.0,2013-06-03,liquidity_leader,True
+PCG,PG&E Corporation,Utilities,2014-12-31,180778615.48114777,400.0,2013-06-03,liquidity_leader,True
+PEG,Public Service Enterprise Group,Utilities,2014-12-31,146154048.2428805,400.0,2013-06-03,random_sample,True
+CMS,CMS Energy,Utilities,2014-12-31,75414353.47081502,400.0,2013-06-03,random_sample,True

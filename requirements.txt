@@ -1,0 +1,9 @@
+# Pinned versions verified on Python 3.11 (conda env "fml")
+pandas==3.1.2
+numpy==2.4.6
+pyarrow==26.0.1
+yfinance==1.9.0
+requests==2.34.2
+lxml==6.2.1
+PyYAML==6.0.5
+pytest==9.2.0

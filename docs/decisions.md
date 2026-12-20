@@ -1,0 +1,128 @@
+# 專案決策紀錄（Decision Log）
+
+**版本**：v1.4（2026-12-20）
+
+## 文件分工
+
+| 文件 | 內容 |
+|---|---|
+| [`experimental_protocol.md`](experimental_protocol.md) | **實驗設計的主要依據**：target、驗證切分、purging、模型、調參、評估指標 |
+| [`../configs/model_config.yaml`](../configs/model_config.yaml) | 模型、搜尋範圍與評估設定（供程式讀取） |
+| [`../configs/universe_config.yaml`](../configs/universe_config.yaml) | 選股規則 |
+| 本文件 | 討論過程中做的決定、protocol 沒有涵蓋的補充、進度與變更紀錄 |
+
+**如果本文件和 protocol 有衝突，以 protocol 為準。** 依 protocol 第 13 節的規定，修改 protocol 時要在這裡記錄。
+
+參考文獻：Gu, Kelly & Xiu (2020)，PDF 放在 `references/`，不放進 git。
+
+---
+
+## 1. 討論後的決定
+
+| 日期 | 決定 | 理由 |
+|---|---|---|
+| 2026-12-20 | 研究期間維持 2015–2025，**不納入 2026** | 2026 年初的價格只用來計算 2025 年最後幾筆的 label，見 protocol 4.3 |
+| 2026-12-20 | 調參採用 protocol 的 **randomized search**，不用 Optuna | 每組參數獨立抽樣，比較單純，也比較不會追著 validation 的雜訊跑。如果實測後發現 Random Forest 或 XGBoost 算太久，再考慮改用 Optuna（TPE）減少 trials |
+| 2026-12-20 | **V1 不做回測**，只評估預測能力（protocol 10.5） | 先把預測做扎實。之後可以仿照 GKX 的多空價差組合，當作獨立的 portfolio analysis 階段，目前先不規劃 |
+| 2026-12-20 | `dollar_volume_ma20`、`amihud_20d` **取 log** | 數值從幾百萬到幾百億都有，分布極度偏斜，不取 log 的話線性模型會被極端值主導 |
+| 2026-12-20 | `vix_change_5d` 用**點數差** | VIX 本身已經是百分比單位，相減比較直觀 |
+| 2026-12-20 | `relative_sector_ret_20d` 的產業平均**排除自己** | 有些產業股數少，把自己算進平均會稀釋差距 |
+| 2026-12-20 | 價格從 **2014 年中**開始下載 | 最長的 lookback 是 60 天，這樣 2015 年第一天就有完整的特徵 |
+| 2026-12-20 | **V1 universe 只當作技術 benchmark**，不代表 2015–2025 年的美股母體（protocol 3.2） | 候選池是 2026 年的 S&P 500 成分股，有成分股的 look-ahead 和 survivorship bias |
+
+---
+
+## 2. Universe 選股結果（已完成）
+
+規則見 `universe_config.yaml` 和 protocol 第 3 節。
+
+**結果**：候選 503 支 → 2014 年底前有價格資料 455 支 → 通過流動性門檻 430 支 → 選出 120 支（88 支流動性領先 + 32 支隨機抽樣）。
+
+- 同一家公司只保留一種股票：以 SEC CIK 判斷，留下成交較活躍的那種（例如 GOOG／GOOGL 只留一個）
+- 各產業股數：Financials 17、Industrials 17、IT 15、Health Care 14、Consumer Discretionary 12、Consumer Staples 9、Real Estate 8、Utilities 8、Energy 7、Materials 7、Communication Services 6
+- 產業採用現行 GICS 分類（retrospective sector mapping）。Communication Services 是 2018 年才成立的產業
+
+---
+
+## 3. Protocol 沒有涵蓋的補充（已定案，待寫入 `feature_config.yaml`）
+
+### Feature 公式
+Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yaml` 時以此為準，之後也只在那份 config 維護。
+
+符號：P = 調整後收盤價，r = 日報酬，V = 成交量，C^raw = 未調整收盤價，MA_N = 含當天的過去 N 日平均。
+
+| Feature | 定義 |
+|---|---|
+| `ret_Nd`（1、5、10、20、60） | P_t / P_{t−N} − 1，simple return |
+| `close_maN_ratio` | P_t / MA_N(P) − 1 |
+| `vol_Nd` | 過去 N 日日報酬的標準差，不年化 |
+| `downside_vol_20d` | sqrt(mean(min(r, 0)²))，20 日 |
+| `volume_ma20_ratio` | V_t / MA_20(V) |
+| `volume_change_1d` | V_t / V_{t−1} − 1 |
+| `dollar_volume_ma20` | log( MA_20(C^raw × V) ) |
+| `amihud_20d` | log( MA_20( \|r\| / (C^raw × V) ) × 10⁶ ) |
+| `spy_ret_5d`、`spy_ret_20d`、`qqq_ret_5d` | ETF 的 P_t / P_{t−N} − 1 |
+| `vix_level` | VIXCLS_t |
+| `vix_change_5d` | VIX_t − VIX_{t−5}（點數差） |
+| `yield_10y` | DGS10_{t−1} |
+| `yield_spread` | DGS10_{t−1} − DGS2_{t−1} |
+| `ret_5d_rank`、`ret_20d_rank`、`vol_20d_rank`、`volume_ratio_rank` | 當日 universe 內的百分位排名（0–1），只用當天的資料；`volume_ratio_rank` 排的是 `volume_ma20_ratio` |
+| `relative_sector_ret_20d` | ret_20d − 當日同產業**其他**股票 ret_20d 的等權平均（排除自己） |
+
+成交金額要用未調整價格計算，因為調整後的價格會隨著之後的配息和分割被回頭修改。
+
+### 資料可用時間（lag policy，暫定）
+- OHLCV、VIXCLS：t 日收盤後可用
+- DGS10／DGS2：用 t−1 的值。FRED 的 observation date 不等於發布時間，實際採用的規則要記錄在資料處理的 log 裡
+
+### 資料品質檢查（`src/data/validate.py`）
+缺失值、重複的 ticker-date、≤ 0 的價格、異常報酬、零成交量、split 和 dividend 調整是否正確、交易日曆是否對齊、每支股票的歷史資料是否完整。
+
+---
+
+## 4. 環境與工具（已定案）
+
+- **conda 環境 `fml`**（Python 3.11）。系統 Python 是 3.9，而且之後可能做 Graph Learning 或用 GPU，所以選 conda
+- 套件用 pip 安裝，版本鎖在 `requirements.txt`；`environment.yml` 重建環境時會一併安裝這些套件
+- 各步驟之間用檔案溝通（raw → processed → experiments → reports），每一步都能單獨用 `python -m ...` 執行
+- 資料檔（`raw/`、`processed/`）不放進 git；股票名單（`data/universe/`）放進 git
+- `.env` 用來放 FRED API key，不放進 git
+
+---
+
+## 5. 進度與下一步
+
+**已完成**
+- [x] 專案架構、conda 環境、`environment.yml`、`requirements.txt`、README、`.gitignore`
+- [x] Universe 選股 pipeline 和 6 個測試
+- [x] Experimental protocol 和 `model_config.yaml`
+- [x] `git init`
+
+**下一步**
+- [ ] 把 V1 universe 的定位和 retrospective sector mapping 寫進 README 和 `universe_config.yaml` 的 limitations
+- [ ] 第一次 git commit
+- [ ] 建立 GitHub repo 並 push
+- [ ] **M1 資料下載**：120 支股票加 SPY、QQQ，價格從 2014 年中抓到 2026 年初，以便計算 2025 年的 label；保留未調整的 OHLC、Adj Close、配息與分割資料。FRED 下載 VIXCLS、DGS10、DGS2，並記錄下載時間
+- [ ] M1 資料品質檢查
+- [ ] `feature_config.yaml`、target 計算、nested walk-forward splitter，並附上測試
+- [ ] 實測一個 outer fold 的計算時間（protocol open item 4）
+
+其他尚未定案的事項見 protocol 第 13 節。
+
+---
+
+## 變更紀錄
+- **v1.0**（2026-12-20）：從規劃對話整理出初版
+- **v1.1**（2026-12-20）：依審閱意見修改（universe 定位、target、指標細節等）
+- **v1.2**（2026-12-20）：研究期間不納入 2026
+- **v1.3**（2026-12-20）：改以 `experimental_protocol.md` 和 `model_config.yaml` 作為實驗設計的主要依據，刪除和它們衝突的內容：
+  - open-to-open target 和 demeaned target
+  - FS0–FS4 逐步加入特徵
+  - 舊的 fold 切分
+  - Rank IC 作為選參數的依據
+  - early stopping
+  - 回測規則
+  - 舊的 baseline 清單
+
+  另外記錄了 randomized search 和不做回測這兩項決定。
+- **v1.4**（2026-12-20）：特徵公式定案：成交金額和 Amihud 取 log、`vix_change_5d` 用點數差、產業平均排除自己、價格從 2014 年中開始下載
