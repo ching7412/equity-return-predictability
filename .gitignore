@@ -11,3 +11,6 @@ __pycache__/
 
 # Published papers: keep locally, do not redistribute
 docs/references/*.pdf
+
+# Model outputs: predictions are large and regenerable; metrics/params stay in git
+experiments/**/*.parquet

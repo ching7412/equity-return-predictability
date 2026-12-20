@@ -28,6 +28,10 @@
 | 2026-12-20 | `vix_change_5d` 用**點數差** | VIX 本身已經是百分比單位，相減比較直觀 |
 | 2026-12-20 | `relative_sector_ret_20d` 的產業平均**排除自己** | 有些產業股數少，把自己算進平均會稀釋差距 |
 | 2026-12-20 | 價格從 **2014 年中**開始下載 | 最長的 lookback 是 60 天，這樣 2015 年第一天就有完整的特徵 |
+| 2026-12-20 | Ridge 的 alpha 改用**每筆樣本的尺度**（傳給 sklearn 的是 alpha × 訓練筆數），搜尋範圍不變（protocol open item 3） | sklearn Ridge 對誤差的總和加懲罰。在 30 萬筆資料下，原本的 alpha 範圍（≤ 1000）最多只讓係數和 OLS 差 4.5%，等於沒有調參。改成這樣之後，Ridge 和 Lasso、ElasticNet 用的是同一種尺度 |
+| 2026-12-20 | 有任何特徵缺值的列（20 筆，CCI）不用於訓練，也不用於評估（protocol open item 2） | 所有模型都在同一批資料上比較；缺值太少，不值得另外設計補值規則 |
+| 2026-12-20 | Rank IC IR **不年化**；DM 檢定的 Newey-West lag 主要用 4，另以 10 做敏感度分析（protocol open items 5、7） | 5 日 target 互相重疊，年化會誇大結果。lag 4 是 protocol 規定的下限 |
+| 2026-12-20 | 每組參數每年 v 只訓練一次（v = 2018–2025），同時供 inner 評分和 outer 預測使用 | 每個 fold 的訓練資料和參數清單都相同，所以結果和 protocol 的逐 fold 做法完全一樣，計算量約只剩 1/4。測試已確認選參數時讀不到 outer test 的預測 |
 | 2026-12-20 | **V1 universe 只當作技術 benchmark**，不代表 2015–2025 年的美股母體（protocol 3.2） | 候選池是 2026 年的 S&P 500 成分股，有成分股的 look-ahead 和 survivorship bias |
 
 ---

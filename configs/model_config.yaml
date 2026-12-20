@@ -90,6 +90,11 @@ models:
     family: linear_regularized
     estimator: sklearn.linear_model.Ridge
     objective: squared_error_plus_l2
+    # sklearn Ridge penalizes the SUMMED squared error, while Lasso/ElasticNet use the MEAN.
+    # With ~100k-300k training rows, alpha <= 1000 on the summed scale barely shrinks
+    # (max coefficient change vs OLS 4.5% at alpha=1000, checked 2026-12-20). The searched alpha is
+    # therefore on the per-sample scale: the estimator receives alpha * n_train_rows.
+    alpha_scale: per_sample
     hyperparameter_tuning: true
     preprocessing:
       standardize_features: true
