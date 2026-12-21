@@ -139,7 +139,7 @@ Stage 1 corresponds to protocol version V1. It uses a fixed technical cohort for
 
 | Stage | Focus | Status |
 |---|---|---|
-| **1. Price-based baseline** | 27 price, volume and market features; 10 models; nested walk-forward validation | ✅ Done |
+| **1. Price-based baseline** | 27 price, volume and market features; 10 models; nested walk-forward validation |  Done |
 | 2. Company fundamentals | Financial-statement features from SEC EDGAR (XBRL), aligned to filing dates to avoid look-ahead | Planned |
 | 3. LLM market sentiment | Use an LLM to score sentiment in news, earnings calls and filings, and add the scores as factors. Each text is aligned to its publication time. Because the LLM may already know later events from its training data, the test periods must start after its knowledge cutoff (or company names must be masked) | Planned |
 | 4. Methodology iterations | Longer horizons (e.g. 20 days); cross-sectional rank targets; point-in-time universe with delisted stocks; neural networks; GKX-style long-short portfolio analysis | Planned |
