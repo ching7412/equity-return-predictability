@@ -1,0 +1,7 @@
+model,outer_test_year,candidate,params
+elastic_net,2020,31,"{""alpha"": 0.0005369929989034607, ""l1_ratio"": 0.5}"
+elastic_net,2021,5,"{""alpha"": 5.870590616328627e-05, ""l1_ratio"": 0.95}"
+elastic_net,2022,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2023,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2024,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2025,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"

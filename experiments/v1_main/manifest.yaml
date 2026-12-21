@@ -1,0 +1,51 @@
+updated_at_utc: '2026-12-21T06:43:48+00:00'
+git_commit: 2485dd2
+seed: 42
+models_done:
+- zero_predictor
+- global_historical_mean
+- stock_specific_historical_mean
+- ols
+- ridge
+- lasso
+- elastic_net
+- random_forest
+- xgboost
+- lightgbm
+rows: 331900
+rows_dropped_missing_features: 20
+panel_manifest:
+  built_at_utc: '2026-12-20T21:02:28+00:00'
+  git_commit: '4959165'
+  feature_config_version: v1
+  raw_downloaded_at_utc: '2026-12-20T20:59:43+00:00'
+  rows: 331920
+  tickers: 120
+  dates: 2766
+  first_date: '2015-01-02'
+  last_date: '2025-12-31'
+  last_label_end_date: '2026-01-08'
+  rows_with_all_features: 331900
+  missing_per_feature:
+    volume_ma20_ratio: 20
+    volume_change_1d: 2
+    dollar_volume_ma20: 20
+    amihud_20d: 20
+    volume_ratio_rank: 20
+versions:
+  sklearn: 1.9.1
+  xgboost: 3.2.0
+  lightgbm: 4.7.0
+  pandas: 3.1.2
+  numpy: 2.4.6
+timings_seconds:
+  zero_predictor: 0.0
+  global_historical_mean: 0.0
+  stock_specific_historical_mean: 0.1
+  ols: 0.7
+  ridge: 9.5
+  lasso: 14.0
+  elastic_net: 22.0
+  xgboost: 432.5
+  lightgbm: 652.9
+  random_forest: 29608.3

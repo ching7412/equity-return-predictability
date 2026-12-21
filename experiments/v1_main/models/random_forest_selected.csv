@@ -1,0 +1,7 @@
+model,outer_test_year,candidate,params
+random_forest,2020,4,"{""n_estimators"": 300, ""max_depth"": 3, ""colsample_bynode"": 1.0, ""min_child_weight"": 50}"
+random_forest,2021,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2022,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2023,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2024,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2025,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"

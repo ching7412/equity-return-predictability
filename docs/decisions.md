@@ -32,6 +32,7 @@
 | 2026-12-20 | 有任何特徵缺值的列（20 筆，CCI）不用於訓練，也不用於評估（protocol open item 2） | 所有模型都在同一批資料上比較；缺值太少，不值得另外設計補值規則 |
 | 2026-12-20 | Rank IC IR **不年化**；DM 檢定的 Newey-West lag 主要用 4，另以 10 做敏感度分析（protocol open items 5、7） | 5 日 target 互相重疊，年化會誇大結果。lag 4 是 protocol 規定的下限 |
 | 2026-12-20 | 每組參數每年 v 只訓練一次（v = 2018–2025），同時供 inner 評分和 outer 預測使用 | 每個 fold 的訓練資料和參數清單都相同，所以結果和 protocol 的逐 fold 做法完全一樣，計算量約只剩 1/4。測試已確認選參數時讀不到 outer test 的預測 |
+| 2026-12-20 | Random Forest 改用 **XGBoost 的 RF 模式**（`XGBRFRegressor`，4,096 個分箱），搜尋範圍的數值不變（protocol open item 4） | sklearn 版本最重的一次訓練要 368 秒，全部跑完約需 5–10 小時；新版本最重的一次只要 18 秒。在看到任何 RF 結果之前就已經更換。同樣的參數下，兩者的預測相關係數是 0.965（sklearn 只換 seed 時是 0.98）。256 個分箱只有 0.62，exact 模式又不支援每個節點隨機抽特徵，所以採用 4,096 個分箱 |
 | 2026-12-20 | **V1 universe 只當作技術 benchmark**，不代表 2015–2025 年的美股母體（protocol 3.2） | 候選池是 2026 年的 S&P 500 成分股，有成分股的 look-ahead 和 survivorship bias |
 
 ---
@@ -118,7 +119,8 @@ Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yam
 - [x] M1 資料品質檢查
 - [x] **M2 特徵與 target**：`configs/feature_config.yaml`、`src/features/build.py`，輸出 `data/processed/panel.parquet`。共 331,920 筆（2,766 個交易日 × 120 支），只有 20 筆有缺值（CCI 成交量為 0 的影響範圍）。每筆的 label 區間都是 5 個交易日；截斷測試確認沒有用到未來的資料
 - [x] **M3 切分**：`src/validation/splits.py`。6 個 outer fold（測試年 2020–2025）和 27 個 inner fold；每個邊界都 purge 5 個交易日，最後一個 inner validation 年再截掉 5 天（protocol 6.4 第 4 條）。測試已確認，把 purging 或 truncation 關掉時會失敗
-- [ ] M4：baseline 與模型的訓練、調參流程
+- [x] **M4 模型比較**：10 個模型全部完成，結果見 `reports/v1_results.md`。沒有任何模型在 MSE 上贏過 zero predictor；Rank IC 約 0.01，不顯著。Random Forest 用 XGBoost RF 模式在節能核心上跑了 8.2 小時
+- [ ] 特徵重要性（protocol 第 11 節）
 - [ ] 實測一個 outer fold 的計算時間（protocol open item 4）
 
 其他尚未定案的事項見 protocol 第 13 節。
@@ -140,3 +142,4 @@ Protocol 第 5 節只列出特徵名稱。下列公式寫進 `feature_config.yam
 
   另外記錄了 randomized search 和不做回測這兩項決定。
 - **v1.4**（2026-12-20）：特徵公式定案：成交金額和 Amihud 取 log、`vix_change_5d` 用點數差、產業平均排除自己、價格從 2014 年中開始下載
+- **v1.5**（2026-12-20）：M2–M4 完成。Ridge 的 alpha 改用每筆樣本的尺度、Random Forest 改用 XGBoost 的 RF 模式；缺值處理、IC 不年化、DM 檢定 lag 等 protocol open items 也已定案

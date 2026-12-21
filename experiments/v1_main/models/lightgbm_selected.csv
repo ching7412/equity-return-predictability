@@ -1,0 +1,7 @@
+model,outer_test_year,candidate,params
+lightgbm,2020,7,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 100, ""feature_fraction"": 0.85, ""bagging_fraction"": 0.85, ""reg_lambda"": 1.0}"
+lightgbm,2021,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2022,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2023,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2024,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2025,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"

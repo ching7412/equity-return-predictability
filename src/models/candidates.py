@@ -15,6 +15,7 @@ ESTIMATORS = {
     "sklearn.linear_model.ElasticNet": ("sklearn.linear_model", "ElasticNet"),
     "sklearn.ensemble.RandomForestRegressor": ("sklearn.ensemble", "RandomForestRegressor"),
     "xgboost.XGBRegressor": ("xgboost", "XGBRegressor"),
+    "xgboost.XGBRFRegressor": ("xgboost", "XGBRFRegressor"),
     "lightgbm.LGBMRegressor": ("lightgbm", "LGBMRegressor"),
 }
 

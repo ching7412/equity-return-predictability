@@ -238,11 +238,11 @@ Ridge, Lasso, and ElasticNet use standardized features. The scaler is fitted on 
 
 | Model | Main specification | Main complexity controls |
 |---|---|---|
-| Random Forest | Bagged regression trees | `n_estimators`, `max_depth`, `max_features`, `min_samples_leaf` |
+| Random Forest | Bagged regression trees (XGBoost random-forest mode, see below) | `n_estimators`, `max_depth`, `colsample_bynode` (= `max_features`), `min_child_weight` (= `min_samples_leaf`) |
 | XGBoost | Gradient-boosted regression trees | `n_estimators`, `max_depth`, `learning_rate`, `min_child_weight`, `subsample`, `colsample_bytree`, `reg_lambda` |
 | LightGBM | Gradient-boosted regression trees | `n_estimators`, `num_leaves`, `max_depth`, `learning_rate`, `min_child_samples`, `feature_fraction`, `bagging_fraction`, `reg_lambda` |
 
-Tree-based models do not require standard feature scaling. Any imputation or other data-dependent preprocessing must still be fitted using training data only. Random Forest uses bootstrap sampling in V1. LightGBM bagging is enabled with `bagging_freq=1`; invalid `num_leaves` / `max_depth` combinations must be rejected.
+Tree-based models do not require standard feature scaling. Any imputation or other data-dependent preprocessing must still be fitted using training data only. Random Forest uses row subsampling in V1. **Revision 2026-12-20 (open item 4):** the original sklearn `RandomForestRegressor` needed roughly 5–10 hours for the search budget, so before any Random Forest result was produced it was replaced by `xgboost.XGBRFRegressor` (one bagged forest, learning rate 1, no L2 penalty, 4,096 histogram bins). Rows are subsampled at 63.2% without replacement, which matches the expected unique share of a bootstrap sample. On the same training data, its predictions correlate 0.965 with sklearn's (sklearn seed-to-seed: 0.98). The search values are unchanged. LightGBM bagging is enabled with `bagging_freq=1`; invalid `num_leaves` / `max_depth` combinations must be rejected.
 
 The exact parameter ranges and search budgets are maintained in `configs/model_config.yaml`.
 

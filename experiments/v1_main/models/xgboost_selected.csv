@@ -1,0 +1,7 @@
+model,outer_test_year,candidate,params
+xgboost,2020,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2021,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2022,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2023,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2024,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2025,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"

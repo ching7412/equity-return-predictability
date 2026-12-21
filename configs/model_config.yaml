@@ -162,15 +162,30 @@ models:
   random_forest:
     enabled: true
     family: bagged_trees
-    estimator: sklearn.ensemble.RandomForestRegressor
-    objective: squared_error
+    # Implementation changed 2026-12-20 before any Random Forest result was seen (protocol
+    # open item 4): sklearn RandomForestRegressor needed ~5-10 h for the search budget.
+    # XGBRFRegressor grows a bagged forest (learning_rate 1, one boosting round) with
+    # histogram splits. Parameter mapping from the original sklearn specification:
+    #   max_features     -> colsample_bynode  (feature fraction per split)
+    #   min_samples_leaf -> min_child_weight  (identical for squared error: hessian = 1 per row)
+    #   bootstrap=True   -> subsample=0.632   (row sampling without replacement; matches the
+    #                                          expected unique share of a bootstrap sample)
+    estimator: xgboost.XGBRFRegressor
+    objective: reg:squarederror
     hyperparameter_tuning: true
     preprocessing:
       standardize_features: false
       imputation_fit_on_training_only: true
     fixed_parameters:
-      bootstrap: true
+      subsample: 0.632
+      learning_rate: 1.0
+      reg_lambda: 0.0
+      tree_method: hist
+      max_bin: 4096        # default 256 bins gave prediction corr 0.62 vs sklearn RF; 4096 gives 0.965
+                           # (sklearn RF seed-to-seed: 0.98). The exact method does not support
+                           # colsample_bynode, so it cannot be used for a random forest.
       n_jobs: -1
+      random_state: 42
     search:
       strategy: randomized_search
       n_iter: 30
@@ -181,15 +196,16 @@ models:
         max_depth:
           distribution: categorical
           values: [3, 5, 8, 12]
-        max_features:
+        colsample_bynode:
           distribution: categorical
           values: [0.5, 0.8, 1.0]
-        min_samples_leaf:
+        min_child_weight:
           distribution: categorical
           values: [20, 50, 100]
     notes:
-      - min_samples_leaf counts pooled training rows, not distinct stocks.
-      - Bootstrap sampling is fixed on; it is not an additional search dimension.
+      - min_child_weight counts pooled training rows (squared error), not distinct stocks.
+      - Row subsampling is fixed; it is not an additional search dimension.
+      - reg_lambda is 0 so leaf values are plain means, as in a classic random forest.
 
   xgboost:
     enabled: true

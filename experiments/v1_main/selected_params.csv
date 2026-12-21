@@ -1,0 +1,43 @@
+model,outer_test_year,candidate,params
+elastic_net,2020,31,"{""alpha"": 0.0005369929989034607, ""l1_ratio"": 0.5}"
+elastic_net,2021,5,"{""alpha"": 5.870590616328627e-05, ""l1_ratio"": 0.95}"
+elastic_net,2022,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2023,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2024,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+elastic_net,2025,21,"{""alpha"": 0.0009014718067142274, ""l1_ratio"": 1.0}"
+lasso,2020,15,"{""alpha"": 0.0002309044648709163}"
+lasso,2021,28,"{""alpha"": 8.428241134430858e-05}"
+lasso,2022,21,"{""alpha"": 0.001340157400042114}"
+lasso,2023,21,"{""alpha"": 0.001340157400042114}"
+lasso,2024,21,"{""alpha"": 0.001340157400042114}"
+lasso,2025,21,"{""alpha"": 0.001340157400042114}"
+lightgbm,2020,7,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 100, ""feature_fraction"": 0.85, ""bagging_fraction"": 0.85, ""reg_lambda"": 1.0}"
+lightgbm,2021,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2022,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2023,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2024,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+lightgbm,2025,39,"{""n_estimators"": 300, ""num_leaves"": 7, ""max_depth"": 7, ""learning_rate"": 0.01, ""min_child_samples"": 20, ""feature_fraction"": 0.85, ""bagging_fraction"": 1.0, ""reg_lambda"": 5.0}"
+ols,2020,0,{}
+ols,2021,0,{}
+ols,2022,0,{}
+ols,2023,0,{}
+ols,2024,0,{}
+ols,2025,0,{}
+random_forest,2020,4,"{""n_estimators"": 300, ""max_depth"": 3, ""colsample_bynode"": 1.0, ""min_child_weight"": 50}"
+random_forest,2021,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2022,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2023,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2024,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+random_forest,2025,3,"{""n_estimators"": 800, ""max_depth"": 3, ""colsample_bynode"": 0.5, ""min_child_weight"": 20}"
+ridge,2020,16,"{""alpha"": 0.7622431129690929}"
+ridge,2021,3,"{""alpha"": 7.613357149424471}"
+ridge,2022,3,"{""alpha"": 7.613357149424471}"
+ridge,2023,3,"{""alpha"": 7.613357149424471}"
+ridge,2024,3,"{""alpha"": 7.613357149424471}"
+ridge,2025,3,"{""alpha"": 7.613357149424471}"
+xgboost,2020,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2021,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2022,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2023,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2024,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"
+xgboost,2025,39,"{""n_estimators"": 300, ""max_depth"": 3, ""learning_rate"": 0.01, ""min_child_weight"": 5, ""subsample"": 0.7, ""colsample_bytree"": 1.0, ""reg_lambda"": 5.0}"

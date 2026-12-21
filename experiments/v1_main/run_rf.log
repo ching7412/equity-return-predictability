@@ -1,0 +1,46 @@
+[23:15:02] rows 331,900 (dropped 20 with missing features), 6 outer folds, training years [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+[23:15:03] random_forest: start
+[23:22:24]   random_forest candidate 1/30 {'n_estimators': 800, 'max_depth': 12, 'colsample_bynode': 0.8, 'min_child_weight': 50} (441.3s)
+[23:23:53]   random_forest candidate 2/30 {'n_estimators': 500, 'max_depth': 5, 'colsample_bynode': 0.5, 'min_child_weight': 50} (88.9s)
+[23:26:14]   random_forest candidate 3/30 {'n_estimators': 800, 'max_depth': 5, 'colsample_bynode': 0.5, 'min_child_weight': 50} (140.8s)
+[23:28:05]   random_forest candidate 4/30 {'n_estimators': 800, 'max_depth': 3, 'colsample_bynode': 0.5, 'min_child_weight': 20} (112.0s)
+[23:28:52]   random_forest candidate 5/30 {'n_estimators': 300, 'max_depth': 3, 'colsample_bynode': 1.0, 'min_child_weight': 50} (46.9s)
+[23:29:36]   random_forest candidate 6/30 {'n_estimators': 300, 'max_depth': 3, 'colsample_bynode': 1.0, 'min_child_weight': 100} (43.8s)
+[23:31:08]   random_forest candidate 7/30 {'n_estimators': 300, 'max_depth': 8, 'colsample_bynode': 0.5, 'min_child_weight': 20} (92.1s)
+[23:40:57]   random_forest candidate 8/30 {'n_estimators': 800, 'max_depth': 12, 'colsample_bynode': 1.0, 'min_child_weight': 20} (589.0s)
+[23:42:54]   random_forest candidate 9/30 {'n_estimators': 800, 'max_depth': 3, 'colsample_bynode': 0.5, 'min_child_weight': 50} (117.0s)
+[23:45:06]   random_forest candidate 10/30 {'n_estimators': 500, 'max_depth': 8, 'colsample_bynode': 0.8, 'min_child_weight': 100} (131.3s)
+[23:46:08]   random_forest candidate 11/30 {'n_estimators': 300, 'max_depth': 5, 'colsample_bynode': 0.8, 'min_child_weight': 20} (61.8s)
+[23:46:57]   random_forest candidate 12/30 {'n_estimators': 300, 'max_depth': 5, 'colsample_bynode': 1.0, 'min_child_weight': 100} (49.3s)
+[23:55:04]   random_forest candidate 13/30 {'n_estimators': 800, 'max_depth': 5, 'colsample_bynode': 1.0, 'min_child_weight': 20} (486.9s)
+[00:26:43]   random_forest candidate 14/30 {'n_estimators': 500, 'max_depth': 5, 'colsample_bynode': 0.8, 'min_child_weight': 20} (1899.1s)
+[00:28:56]   random_forest candidate 15/30 {'n_estimators': 800, 'max_depth': 5, 'colsample_bynode': 0.5, 'min_child_weight': 20} (133.3s)
+[00:30:46]   random_forest candidate 16/30 {'n_estimators': 800, 'max_depth': 3, 'colsample_bynode': 1.0, 'min_child_weight': 100} (109.8s)
+[00:36:55]   random_forest candidate 17/30 {'n_estimators': 500, 'max_depth': 3, 'colsample_bynode': 0.5, 'min_child_weight': 50} (369.1s)
+[01:32:51]   random_forest candidate 18/30 {'n_estimators': 500, 'max_depth': 12, 'colsample_bynode': 0.8, 'min_child_weight': 20} (3356.3s)
+[01:33:37]   random_forest candidate 19/30 {'n_estimators': 500, 'max_depth': 3, 'colsample_bynode': 1.0, 'min_child_weight': 20} (45.5s)
+[01:42:36]   random_forest candidate 20/30 {'n_estimators': 300, 'max_depth': 12, 'colsample_bynode': 1.0, 'min_child_weight': 100} (539.4s)
+[01:59:31]   random_forest candidate 21/30 {'n_estimators': 500, 'max_depth': 5, 'colsample_bynode': 0.5, 'min_child_weight': 100} (1015.2s)
+[02:16:48]   random_forest candidate 22/30 {'n_estimators': 500, 'max_depth': 8, 'colsample_bynode': 0.8, 'min_child_weight': 50} (1036.5s)
+[02:17:27]   random_forest candidate 23/30 {'n_estimators': 500, 'max_depth': 3, 'colsample_bynode': 1.0, 'min_child_weight': 100} (39.2s)
+[02:44:23]   random_forest candidate 24/30 {'n_estimators': 500, 'max_depth': 5, 'colsample_bynode': 0.8, 'min_child_weight': 50} (1615.4s)
+[03:37:38]   random_forest candidate 25/30 {'n_estimators': 500, 'max_depth': 8, 'colsample_bynode': 1.0, 'min_child_weight': 50} (3195.0s)
+[04:27:16]   random_forest candidate 26/30 {'n_estimators': 800, 'max_depth': 8, 'colsample_bynode': 0.8, 'min_child_weight': 50} (2978.6s)
+[05:33:32]   random_forest candidate 27/30 {'n_estimators': 800, 'max_depth': 8, 'colsample_bynode': 0.5, 'min_child_weight': 100} (3976.3s)
+[05:49:52]   random_forest candidate 28/30 {'n_estimators': 500, 'max_depth': 5, 'colsample_bynode': 1.0, 'min_child_weight': 100} (979.9s)
+[06:38:53]   random_forest candidate 29/30 {'n_estimators': 800, 'max_depth': 5, 'colsample_bynode': 0.8, 'min_child_weight': 20} (2940.4s)
+[07:28:31]   random_forest candidate 30/30 {'n_estimators': 500, 'max_depth': 12, 'colsample_bynode': 1.0, 'min_child_weight': 50} (2977.8s)
+[07:28:31] random_forest: done in 29608.3s
+[07:43:48] pooled outer-test results:
+                                    mse    r2_oos  mean_rank_ic  rank_ic_ir
+model                                                                      
+zero_predictor                 0.001763  0.000000           NaN         NaN
+global_historical_mean         0.001763 -0.000148           NaN         NaN
+stock_specific_historical_mean 0.001766 -0.002003      0.010883    0.050556
+ols                            0.001801 -0.021782      0.013752    0.061527
+ridge                          0.001763 -0.000147      0.009434    0.035407
+lasso                          0.001765 -0.001356      0.012469    0.047189
+elastic_net                    0.001765 -0.001429      0.013772    0.053023
+random_forest                  0.001803 -0.022964      0.009804    0.063859
+xgboost                        0.001789 -0.015260      0.008529    0.041697
+lightgbm                       0.001794 -0.017631      0.009271    0.046787
