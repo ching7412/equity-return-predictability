@@ -49,6 +49,21 @@ DM p is the modified Diebold-Mariano test of each model's squared loss against t
    models. This matches the literature: GKX report monthly R² of about 0.4% using far richer
    predictors and a much larger universe.
 
+### What the models rely on
+
+Feature importance on the outer-test years ([`reports/v1_feature_importance.md`](reports/v1_feature_importance.md)):
+
+- **Volatility drives almost all of the ranking signal.** Shuffling the momentum-and-volatility
+  family removes most of the Rank IC in every model (−0.005 to −0.011). The top feature is `vol_60d`.
+- **That signal is mostly market beta, not stock selection.** The target subtracts SPY but is not
+  beta-adjusted. High-volatility stocks tend to have high beta, so ranking on `vol_60d` works when
+  the market rises over the next five days (Rank IC +0.13) and fails when it falls (−0.16).
+  The 2023–2025 bull market explains the better recent years.
+- **Market-context features add error.** XGBoost and LightGBM attribute about 35–39% of their
+  SHAP mass to VIX, yields and index returns, yet shuffling those features lowers their MSE.
+  As expected, these features cannot change within-date rankings in the linear models.
+- **Short-term reversal appears in the linear models.** `ret_5d` gets a negative coefficient.
+
 ## Relation to GKX (2020)
 
 | | GKX | This project |
@@ -142,7 +157,7 @@ Stage 1 corresponds to protocol version V1. It uses a fixed technical cohort for
 | **1. Price-based baseline** | 27 price, volume and market features; 10 models; nested walk-forward validation |  Done |
 | 2. Company fundamentals | Financial-statement features from SEC EDGAR (XBRL), aligned to filing dates to avoid look-ahead | Planned |
 | 3. LLM market sentiment | Use an LLM to score sentiment in news, earnings calls and filings, and add the scores as factors. Each text is aligned to its publication time. Because the LLM may already know later events from its training data, the test periods must start after its knowledge cutoff (or company names must be masked) | Planned |
-| 4. Methodology iterations | Longer horizons (e.g. 20 days); cross-sectional rank targets; point-in-time universe with delisted stocks; neural networks; GKX-style long-short portfolio analysis | Planned |
+| 4. Methodology iterations | Beta-adjusted target (Stage 1 importance shows the ranking signal is mostly beta); longer horizons (e.g. 20 days); cross-sectional rank targets; point-in-time universe with delisted stocks; neural networks; GKX-style long-short portfolio analysis | Planned |
 
 Each stage keeps the Stage 1 protocol and test suite. Any change is recorded in the
 [decision log](docs/decisions.md), so later results stay comparable with this baseline.
